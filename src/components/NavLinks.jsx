@@ -5,8 +5,8 @@ const links = [
   { id: 1, url: '/', text: 'home' },
   { id: 2, url: 'about', text: 'about' },
   { id: 3, url: 'products', text: 'products' },
-  { id: 4, url: 'cart', text: 'cart' },
-  { id: 5, url: 'checkout', text: 'checkout' },
+  { id: 4, url: 'contact', text: 'contact' },
+  { id: 7, url: 'cart', text: 'cart' },
   { id: 6, url: 'orders', text: 'orders' },
 ]
 
@@ -17,7 +17,7 @@ const NavLinks = () => {
     <>
       {links.map((link) => {
         const { id, url, text } = link
-        if ((url === 'checkout' || url === 'orders') && !user) return null
+        if (url === 'orders' && !user) return null
         return (
           <li key={id}>
             <NavLink className="capitalize font-bold" to={url}>

@@ -8,6 +8,7 @@ import { toggleTheme } from '../features/user/userSlice'
 
 const Navbar = () => {
   const numItemsInCart = useSelector((state) => state.cartState.numItemsInCart)
+  const theme = useSelector((state) => state.userState.theme)
 
   const dispatch = useDispatch()
 
@@ -17,18 +18,10 @@ const Navbar = () => {
 
   return (
     <nav className="bg-base-200">
-      <div className="navbar align-element ">
-        <div className="navbar-start">
-          {/* Title */}
-          <NavLink
-            to="/"
-            className="hidden lg:flex btn btn-primary text-3xl items-center font-bold"
-          >
-            DWELLY
-          </NavLink>
-          {/* DROPDOWN */}
+      <div className="navbar align-element px-4 lg:px-8">
+        <div className="navbar-start gap-1">
           <div className="dropdown">
-            <label tabIndex={0} className="btn btn-ghost lg:hidden">
+            <label tabIndex={0} className="btn btn-ghost lg:hidden" aria-label="Open menu">
               <FaBarsStaggered className="h-6 w-6" />
             </label>
             <ul
@@ -38,6 +31,12 @@ const Navbar = () => {
               <NavLinks />
             </ul>
           </div>
+          <NavLink
+            to="/"
+            className="btn btn-primary text-xl lg:text-3xl items-center font-bold"
+          >
+            DWELLY
+          </NavLink>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal ">
@@ -45,19 +44,16 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          {/* THEME ICONS */}
-          <label className="swap swap-rotate ">
-            {/* this hidden checkbox controls the state */}
-            <input type="checkbox" onChange={handleTheme} />
-
-            {/* sun icon */}
+          <label className="swap swap-rotate" aria-label="Toggle color theme">
+            <input
+              type="checkbox"
+              onChange={handleTheme}
+              checked={theme === 'night'}
+            />
             <BsSunFill className="swap-on h-4 w-4" />
-
-            {/* moon icon */}
             <BsMoonFill className="swap-off h-4 w-4" />
           </label>
-          {/* CART LINK*/}
-          <NavLink to="cart" className="btn btn-ghost btn-circle btn-md ml-4">
+          <NavLink to="/cart" className="btn btn-ghost btn-circle btn-md ml-4" aria-label="Open cart">
             <div className="indicator">
               <BsCart3 className="h-6 w-6" />
               <span className="badge badge-sm badge-primary indicator-item">

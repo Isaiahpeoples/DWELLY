@@ -5,6 +5,7 @@ const FormInput = ({ label, name, type, defaultValue, size }) => {
         <span className="label-text capitalize font-bold">{label}</span>
       </label>
       <input
+        id={name}
         type={type}
         name={name}
         defaultValue={defaultValue}

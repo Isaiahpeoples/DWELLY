@@ -43,7 +43,9 @@ export const action =
         error?.response?.data?.error?.message ||
         'There was an Error Placing Your Order..'
       toast.error(errorMessage)
-      if (error?.response?.status === 401 || 403) return redirect('/login')
+      if (error?.response?.status === 401 || error?.response?.status === 403) {
+        return redirect('/login')
+      }
       return null
     }
   }
@@ -52,8 +54,21 @@ const CheckoutForm = () => {
   return (
     <Form method="POST" className="flex flex-col gap-y-4">
       <h4 className="font-medium text-xl capitalize">shipping information</h4>
-      <FormInput label="first name" name="name" type="text" />
-      <FormInput label="address" name="address" type="text" />
+      <p className="text-sm">
+        Demo checkout. The name and address are filled in so you can place a test order.
+      </p>
+      <FormInput
+        label="first name"
+        name="name"
+        type="text"
+        defaultValue="Demo Shopper"
+      />
+      <FormInput
+        label="address"
+        name="address"
+        type="text"
+        defaultValue="100 Furniture Ave, Los Angeles, CA 90012"
+      />
       <div className="mt-4">
         <SubmitBtn text="Place Your Order" />
       </div>

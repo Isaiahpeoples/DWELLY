@@ -56,7 +56,7 @@ const CartItem = ({ cartItem }) => {
             value={amount}
             onChange={handleAmount}
           >
-            {generateAmountOptions(amount + 5)}
+            {generateAmountOptions(20)}
           </select>
         </div>
         {/* REMOVE */}
@@ -69,7 +69,7 @@ const CartItem = ({ cartItem }) => {
       </div>
 
       {/* PRICE */}
-      <p className="font-medium sm:ml-auto">{formatPrice(price)}</p>
+      <p className="font-medium sm:ml-auto">{formatPrice(price * amount)}</p>
     </article>
   )
 }

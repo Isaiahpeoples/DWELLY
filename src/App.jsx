@@ -4,6 +4,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
   About,
   Cart,
+  Contact,
   Checkout,
   Error,
   HomeLayout,
@@ -68,6 +69,10 @@ const router = createBrowserRouter([
       {
         path: 'about',
         element: <About />
+      },
+      {
+        path: 'contact',
+        element: <Contact />,
       },
       {
         path: 'checkout',

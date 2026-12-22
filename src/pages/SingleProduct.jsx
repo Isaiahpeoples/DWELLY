@@ -1,5 +1,6 @@
 import { useLoaderData } from 'react-router-dom'
 import { formatPrice, customFetch, generateAmountOptions } from '../utils'
+import { getProductDescription } from '../utils/productCopy'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
@@ -80,7 +81,9 @@ const SingleProduct = () => {
 
           <p className="mt-3 text-xl">{dollarsAmount}</p>
 
-          <p className="mt-6 leading-8">{description}</p>
+          <p className="mt-6 leading-8">
+            {getProductDescription(product.id, description)}
+          </p>
 
           {/* COLORS */}
           <div className="mt-6">
@@ -97,6 +100,7 @@ const SingleProduct = () => {
                       color === productColor && 'border-2 border-secondary'
                     }`}
                     style={{ backgroundColor: color }}
+                    aria-label={`Choose color ${color}`}
                     onClick={() => setProductColor(color)}
                   ></button>
                 )

@@ -8,7 +8,14 @@ const Cart = () => {
   const numItemsInCart = useSelector((state) => state.cartState.numItemsInCart)
 
   if (numItemsInCart === 0) {
-    return <SectionTitle text="Your Cart is Empty" />
+    return (
+      <>
+        <SectionTitle text="Your Cart is Empty" />
+        <Link to="/products" className="btn btn-primary font-bold mt-8">
+          Browse products
+        </Link>
+      </>
+    )
   }
   
   return (

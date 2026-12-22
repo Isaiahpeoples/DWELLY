@@ -4,7 +4,7 @@ import { customFetch } from '../utils'
 const url = '/products'
 
 const allProductsQuery = (queryParams) => {
-  const { search, category, company, sort, price, shipping, page } = queryParams
+  const { search, category, company, order, price, shipping, page } = queryParams
 
   return {
     queryKey: [
@@ -12,7 +12,7 @@ const allProductsQuery = (queryParams) => {
       search ?? '',
       category ?? 'all',
       company ?? 'all',
-      sort ?? 'a-z',
+      order ?? 'a-z',
       price ?? 100000,
       shipping ?? false,
       page ?? 1,
