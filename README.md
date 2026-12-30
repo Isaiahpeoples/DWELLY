@@ -48,7 +48,7 @@
 
 ## 📸 Project Screenshot
 
-![DWELLY Website Preview](https://online-project-images.s3.us-east-2.amazonaws.com/dwelly/DWELLY-1.png)
+![DWELLY Website Preview](https://online-project-images.s3.us-east-2.amazonaws.com/dwelly/dwelly.png)
 
 *A clean and modern interface of the DWELLY furniture shop homepage.*
 
